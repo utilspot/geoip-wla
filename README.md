@@ -30,7 +30,7 @@ src/            TypeScript/React source for the client
   App.tsx         UI
   api.ts          JSON fetch client
   types.ts        response types (mirror geoip-api-c's GeoIPRecord)
-  env.d.ts        types for the constants build.mjs injects
+  env.d.ts        types for the constants tools/build.mjs injects
   styles.css      styles (bundled into the hashed CSS file)
   favicon.svg     favicon (copied to dist)
   logo_wla.svg    presentation logo, listed in the manifest (copied to dist)
@@ -55,7 +55,10 @@ dist/           client build output — client files only
   TwemojiCountryFlags.woff2  flag emoji font for Chromium on Windows
   manifest.json         asset manifest (name, base URL, entries, file map)
 
-build.mjs       esbuild build script (no framework CLI)
+tools/          project scripts
+  build.mjs       esbuild build script (no framework CLI)
+  clean.mjs       removes build/, dist/ and node_modules/ (`npm run clean`)
+
 tsconfig.json   TypeScript config (`npm run typecheck`)
 docs/           screenshot used in this README
 ```
@@ -93,7 +96,7 @@ npm run dev   --base-url=/geoip/
 ```
 
 `--base-url` may also be given as a direct script argument
-(`node build.mjs --base-url=/geoip/` or `npm run build -- --base-url=/geoip/`).
+(`node tools/build.mjs --base-url=/geoip/` or `npm run build -- --base-url=/geoip/`).
 It sets `manifest.base`, `main` and every URL in `manifest.json`, and the asset
 references in `dist/index.html`.
 

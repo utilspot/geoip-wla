@@ -1,4 +1,4 @@
-// Injected at build time by build.mjs.
+// Injected at build time by tools/build.mjs.
 
 /** package.json's "homepage" field. */
 declare const __APP_HOMEPAGE__: string;
