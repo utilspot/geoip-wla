@@ -6,7 +6,7 @@
 // Base URL (URL path prefix the client is served under, default "/") is taken
 // from, in order of precedence:
 //   1. a --base-url=<value> CLI argument
-//        node build.mjs --base-url=/geoip/
+//        node tools/build.mjs --base-url=/geoip/
 //        npm run build -- --base-url=/geoip/
 //   2. the npm_config_base_url env var, which npm sets for:
 //        npm run build --base-url=/geoip/
@@ -14,6 +14,11 @@
 import * as esbuild from 'esbuild';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Paths below are relative to the project root, whatever directory we run from.
+const ROOT_DIR = fileURLToPath(new URL('..', import.meta.url));
+process.chdir(ROOT_DIR);
 
 const OUT_DIR = 'dist';
 const watch = process.argv.includes('--watch');
@@ -48,6 +53,7 @@ const rootUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
 
 /** @type {import('esbuild').BuildOptions} */
 const options = {
+  absWorkingDir: ROOT_DIR, // esbuild captures the cwd at import, before chdir
   entryPoints: { index: 'src/index.tsx' },
   bundle: true,
   outdir: OUT_DIR,

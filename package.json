@@ -1,6 +1,6 @@
 {
   "name": "geoip-wla",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Web client for GeoIP address lookups",
   "homepage": "https://github.com/utilspot/geoip-wla",
   "repository": {
@@ -8,19 +8,19 @@
     "url": "https://github.com/utilspot/geoip-wla.git"
   },
   "scripts": {
-    "build": "node build.mjs",
-    "watch": "node build.mjs --watch",
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
     "start": "node server/server.js",
     "dev": "npm run build && npm run server",
     "bitmake": "npx bitmake build",
     "server": "build/package/bin/geoip_server",
     "typecheck": "tsc --noEmit",
-    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+    "clean": "node tools/clean.mjs"
   },
   "devDependencies": {
     "@types/react": "^18.3.17",
     "@types/react-dom": "^18.3.5",
-    "bitmake": "^0.0.1-develop.16",
+    "bitmake": "^1.1.0",
     "country-flag-emoji-polyfill": "^0.1.10",
     "esbuild": "^0.28.2",
     "react": "^18.3.1",

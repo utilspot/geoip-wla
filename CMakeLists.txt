@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.19)
-project(geoip-wla VERSION 1.1.0 LANGUAGES C)
+project(geoip-wla VERSION 1.2.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 
